@@ -29,6 +29,20 @@ Run lint and typecheck before declaring any task done.
 - Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
 - Docs: https://docs.expo.dev/router/introduction.md
 
+## Application architecture
+
+- Preserve the existing architecture and inspect nearby files before adding or changing code. Do not introduce a parallel pattern.
+- Keep the data flow strict: `src/api/<feature>.api.ts` makes HTTP requests through the shared API client; `src/services/<feature>.service.ts` calls the API and may normalize or structure data and perform related orchestration; `src/stores/<feature>.store.ts` calls services.
+- Stores must never make HTTP/API calls directly. Components and screens must never call API modules or services directly; they use store selectors/actions.
+- Keep route files in `src/app/` short and focused on composing feature components and navigation. Extract screen UI into components rather than letting screen files grow.
+- Group components by feature or responsibility under `src/components/<feature>/` (for example, `auth/`, `dashboard/`, `alerts/`, or `notifications/`). Do not scatter related components across the components directory.
+
+## Component state
+
+- When a component needs local React state, keep it in one object and one `useState` call: `const [state, set] = useState({ ... })`. Do not add separate `useState` calls for individual fields.
+- Update one field without discarding the other state fields: `set(current => ({ ...current, field: value }))`.
+- Use the appropriate store for shared application state; do not duplicate shared state in component-local state.
+
 ## Building with EAS
 
 Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.

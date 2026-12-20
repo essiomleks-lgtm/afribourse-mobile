@@ -1,18 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import ErrorScreen from "@/components/fallback/error-screen";
+import useAuthStore from "@/stores/auth.store";
+import useBootStore from "@/stores/boot.store";
+import checkUpdate from "@/utils/update-check";
+import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { useEffect } from "react";
+import {ErrorBoundary} from "react-error-boundary";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 
-SplashScreen.preventAutoHideAsync();
+export default function RootLayout() {
+  const {user} = useAuthStore();
+  const {bootApp} = useBootStore();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  useEffect(() => {
+    checkUpdate();
+  }, []);
+
+  useEffect(() => {
+    if(user?.id){
+      bootApp();
+    }
+  }, [user?.id])
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <ErrorBoundary FallbackComponent={ErrorScreen}>
+      <StatusBar style="auto" />
+      <Stack screenOptions={{headerShown: false}} />
+    </ErrorBoundary>
   );
 }
