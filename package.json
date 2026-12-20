@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "eas-cli": "^28.5.0",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -49,6 +50,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:android": "eas-cli build -p android --profile production",
+    "build:ios": "eas-cli build -p ios --profile production --auto-submit",
+    "update": "eas-cli update --branch production",
     "lint": "expo lint"
   },
   "private": true

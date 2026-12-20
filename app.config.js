@@ -106,7 +106,7 @@ export default {
         },
         updates: {
             enabled: true,
-            url: "", // URL EAS Update à renseigner.
+            url: "https://u.expo.dev/22812d76-59d7-4c01-b477-0dcdba858ec6", // URL EAS Update à renseigner.
             checkAutomatically: "ON_LOAD",
             fallbackToCacheTimeout: 0,
             channel: "production"
@@ -119,7 +119,7 @@ export default {
             privacyPolicyUrl: "",
             termsOfServiceUrl: "",
             eas: {
-                projectId: "" // ID du projet EAS à renseigner.
+                projectId: "22812d76-59d7-4c01-b477-0dcdba858ec6" // ID du projet EAS à renseigner.
             }
         },
         runtimeVersion: {
